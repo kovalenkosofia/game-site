@@ -1,0 +1,29 @@
+/* базові стилі */
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* робимо вертикальні картки у каруселі однакового розміру */
+.carousel-vertical-img {
+  height: 320px;
+  object-fit: cover;
+}
+
+/* додаткові відступи для великих екранів */
+@media (min-width: 992px) {
+  main .col-lg-8 { min-height: 400px; }
+}
+
+/* трохи стилю для бокової панелі */
+aside.bg-light { border-radius: 6px; }
+
+/* коригуємо порядок/відображення для потрібної адаптивності:
+   - large (>=992px): left | main | right (всі показані)
+   - md (>=768px && <992px): left + main (right схований або під ними)
+   - sm (<768px): все один під одним
+*/
+@media (max-width: 991px) {
+  aside.order-lg-3 { display: none; } /* сховаємо RIGHT на md */
+}
+@media (max-width: 767px) {
+  /* на мобільних всі елементи будуть повною шириною */
+  .carousel-vertical-img { height: 260px; }
+}
